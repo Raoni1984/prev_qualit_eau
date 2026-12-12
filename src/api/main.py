@@ -1,9 +1,10 @@
 import logging
-from typing import Optional
+
 import mlflow
 import mlflow.sklearn
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from mlflow.exceptions import MlflowException
 from pydantic import BaseModel, Field
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s")
@@ -27,11 +28,11 @@ model = None
 
 
 class WaterSampleInput(BaseModel):
-    NH3_MED_MGL: Optional[float] = Field(default=None, ge=0.0, le=50.0)
-    CHLA_MED_UGL: Optional[float] = Field(default=None, ge=0.0, le=5000.0)
-    CF_MED_UFC: Optional[float] = Field(default=None, ge=0.0, le=1_000_000.0)
-    MES_MED_MGL: Optional[float] = Field(default=None, ge=0.0, le=10_000.0)
-    PTOT_MED_MGL: Optional[float] = Field(default=None, ge=0.0, le=50.0)
+    NH3_MED_MGL: float | None = Field(default=None, ge=0.0, le=50.0)
+    CHLA_MED_UGL: float | None = Field(default=None, ge=0.0, le=5000.0)
+    CF_MED_UFC: float | None = Field(default=None, ge=0.0, le=1_000_000.0)
+    MES_MED_MGL: float | None = Field(default=None, ge=0.0, le=10_000.0)
+    PTOT_MED_MGL: float | None = Field(default=None, ge=0.0, le=50.0)
     LATITUDE: float = Field(..., ge=44.0, le=63.0)
     LONGITUDE: float = Field(..., ge=-80.0, le=-56.0)
 
@@ -48,7 +49,7 @@ def load_champion_model():
 def startup_event():
     try:
         load_champion_model()
-    except Exception as exc:
+    except (MlflowException, OSError, RuntimeError, ValueError) as exc:
         logger.warning("Impossible de charger le modele au demarrage: %s", exc)
 
 
@@ -66,8 +67,8 @@ def recharger():
     try:
         load_champion_model()
         return {"status": "reloaded", "model_uri": MODEL_URI}
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=str(exc))
+    except (MlflowException, OSError, RuntimeError, ValueError) as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 
 @app.post("/predire")
