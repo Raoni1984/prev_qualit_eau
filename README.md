@@ -4,6 +4,38 @@ Ce projet vise à mettre en place un pipeline MLOps reproductible pour évaluer 
 
 Projet académique d'expérimentation et de mise en production (MLOps) portant sur la prédiction d'un indicateur de qualité de l'eau à partir des données ouvertes de surveillance des stations au Québec (`stations_p.csv`).
 
+## Prérequis, installation et configuration
+
+* **Langage** : Python `>= 3.12`[cite: 6, 9].
+* **Installation** :
+
+```bash
+python -m venv .venv
+source .venv/bin/activate   # ou .venv\Scripts\activate sous Windows
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+* **Configuration** : vérifier la présence des données brutes (`stations_p.csv`) et du suivi MLflow local (`sqlite:///mlruns/mlflow.db`). Aucun secret ou identifiant sensible n'est stocké dans le dépôt[cite: 8, 10].
+
+## Documentation détaillée des sources de données
+
+* **Organisme et source** : Ministère de l'Environnement, de la Lutte contre les changements climatiques, de la Faune et des Parcs (MELCCFP) via Données Québec — *Suivi de la qualité de l'eau du fleuve et des rivières* (`stations_p.csv`)[cite: 2].
+* **Liens de référence** :
+  * Données Québec : `https://www.donneesquebec.ca/recherche/fr/dataset/suivi-physicochimique-des-rivieres-et-du-fleuve`
+  * Méthodologie IQBP (MELCCFP) : `https://www.environnement.gouv.qc.ca/eau/eco_aqua/suivi_mil-aqua/indice-qualite-bacteriologique-physicochimique.htm`
+  * Atlas de l'eau : `https://www.environnement.gouv.qc.ca/eau/atlas/index.htm`
+* **Format, structure et volumes** : fichier CSV tabulaire regroupant des stations et mesures physicochimiques/bactériologiques ainsi que l'indice `IQBP_MED`[cite: 2].
+* **Fréquence, accès et licence** : jeu de données public ouvert consultable en ligne selon les conditions d'utilisation de Données Québec / Gouvernement du Québec[cite: 2].
+* **Limites et justification** : valeurs manquantes selon les campagnes et stations, nécessitant filtrage et imputation contrôlée ; choisi pour sa pertinence environnementale au Québec et sa disponibilité publique[cite: 2, 3].
+
+## Étapes de démonstration
+
+1. **Préparation et entraînement** : exécuter la préparation des données et l'entraînement des modèles avec journalisation dans MLflow (`modele-qualite-eau` et alias `champion`)[cite: 3, 8].
+2. **Tests automatisés** : lancer `bash run_tests.sh` pour vérifier le pipeline et les points de terminaison de l'API[cite: 4, 8].
+3. **API et Docker** : démarrer le service conteneurisé et tester `/sante`, `/predire` et `/recharger`[cite: 4, 8].
+4. **Détection de *Data Drift* et *rollback*** : exécuter `src/monitoring/drift.py` pour comparer la référence et une simulation de dérive, puis démontrer la réattribution de l'alias `champion` et le rechargement du modèle[cite: 4, 5, 8].
+
 > **Note de démarche (approche itérative)** : Ce dépôt a été développé de manière incrémentale dans un cadre académique. L'objectif prioritaire a été de valider de bout en bout un pipeline fonctionnel (préparation sans *data leakage*, suivi MLflow, API FastAPI, tests automatisés, conteneurisation Docker et suivi de *data drift*) avant d'enrichir les expérimentations de modèles et les analyses de dérive.
 
 ## 1. Architecture du projet
