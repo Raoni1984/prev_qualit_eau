@@ -1,0 +1,86 @@
+Ce projet vise à mettre en place un pipeline MLOps reproductible pour évaluer la qualité des eaux de surface au Canada à partir de données publiques ouvertes. L'objectif est d'automatiser la préparation des données, l'entraînement et le suivi des modèles, le déploiement via une API conteneurisée, la surveillance continue ainsi que la détection de la dérive des données.
+
+# Qualité de l'Eau au Québec — Laboratoire MLOps
+
+Projet académique d'expérimentation et de mise en production (MLOps) portant sur la prédiction d'un indicateur de qualité de l'eau à partir des données ouvertes de surveillance des stations au Québec (`stations_p.csv`).
+
+> **Note de démarche (approche itérative)** : Ce dépôt a été développé de manière incrémentale dans un cadre académique. L'objectif prioritaire a été de valider de bout en bout un pipeline fonctionnel (préparation sans *data leakage*, suivi MLflow, API FastAPI, tests automatisés, conteneurisation Docker et suivi de *data drift*) avant d'enrichir les expérimentations de modèles et les analyses de dérive.
+
+## 1. Architecture du projet
+
+```text
+├── data/
+│   ├── raw/                  # Données brutes (stations_p.csv, compléments optionnels)
+│   └── processed/            # Jeux train.csv et test.csv nettoyés et imputés
+├── mlruns/                   # Suivi d'expériences et registre local (SQLite + artefacts)
+├── reports/                  # Rapports générés (ex. : drift_report.json)
+├── src/
+│   ├── preprocessing/        # Préparation des données et séparation train/test
+│   ├── training/             # Entraînement, évaluation et gestion de l'alias @champion
+│   ├── api/                  # Service d'inférence FastAPI (/sante, /predire, /recharger)
+│   └── monitoring/           # Détection de data drift (PSI et statistiques descriptives)
+├── tests/                    # Tests unitaires et d'API (pytest)
+├── Dockerfile                # Conteneurisation de l'API
+└── run_tests.sh              # Script d'exécution des tests
+```
+
+## 2. Données et prétraitement
+
+* **Source principale** : `stations_p.csv` (suivi des stations et campagnes d'échantillonnage au Québec). Les fichiers complémentaires (`ad_s.csv`, `Water-Qual-Eau-Sites-National.csv`) n'ont pas été fusionnés afin de garder un pipeline simple, rapide et reproductible.
+* **Variable cible (`target`)** : définie de façon binaire à partir de l'indice `IQBP_MED >= 60.0` (`1` si conforme au seuil retenu, `0` sinon), sur les observations disposant d'une valeur `IQBP_MED` renseignée.
+* **Prévention du *data leakage*** : la séparation `train` / `test` (`test_size=0.2`, stratifiée) est effectuée avant l'imputation par la médiane, calculée uniquement sur `train` puis appliquée à `train` et `test` (en complément des étapes d'imputation/mise à l'échelle intégrées aux *pipelines* `scikit-learn`).
+
+## 3. Entraînement, MLflow et gestion du `@champion`
+
+Les expériences sont enregistrées dans MLflow (`sqlite:///mlruns/mlflow.db`) sous l'expérience `qualite_eau_mlops` et le modèle enregistré `modele-qualite-eau`.
+
+* **Modèles comparés** : modèles de classification supervisée (`scikit-learn`, ex. : régression logistique et forêt aléatoire), évalués notamment sur *Accuracy*, *F1-score* et *ROC-AUC*.
+* **Alias `champion`** : l'alias `champion` identifie la version du modèle sélectionnée pour servir les prédictions. Il peut être réassigné à tout moment (via l'interface MLflow ou via `MlflowClient.set_registered_model_alias`) lors de nouvelles campagnes d'entraînement ou d'expérimentation.
+
+### Démonstration de *rollback*
+
+1. **Version A (référence validée)** : entraîner une version performante et lui associer l'alias `champion`.
+2. **Version B (itération alternative / dégradée)** : enregistrer une nouvelle version et pointer temporairement `champion` vers celle-ci pour observer le changement de comportement.
+3. **Retour arrière (*rollback*)** : réattribuer l'alias `champion` à la version validée (Version A) puis appeler `POST /recharger` (ou redémarrer le conteneur) afin que l'API recharge le modèle de référence sans perte de traçabilité.
+
+## 4. API FastAPI et tests
+
+L'API expose principalement :
+
+* `GET /sante` : vérifie l'état du service et le chargement du modèle.
+* `POST /predire` : valide les variables d'entrée (avec Pydantic) et retourne la classe prédite, l'indicateur de seuil et la probabilité associée.
+* `POST /recharger` : recharge le modèle associé à l'alias `champion` depuis MLflow.
+
+### Exécution des tests
+
+```bash
+bash run_tests.sh
+```
+
+## 5. Conteneurisation Docker
+
+Construction et lancement du service d'inférence :
+
+```bash
+docker build -t qualite-eau-api .
+docker run -d --name qualite-eau -p 8000:8000 qualite-eau-api
+```
+
+## 6. Suivi de *Data Drift*
+
+Le module `src/monitoring/drift.py` compare la distribution des variables numériques entre `train.csv` (référence) et des données courantes (`test.csv` ou un lot simulé avec décalage de distribution sur certaines variables comme `NH3_MED_MGL` et `CF_MED_UFC`), en calculant un indicateur PSI (*Population Stability Index*) et des statistiques descriptives enregistrées dans `reports/drift_report.json`.
+
+```bash
+python -m src.monitoring.drift
+```
+
+## 7. Limites et pistes d'amélioration
+
+* **Limites actuelles** : périmètre volontairement restreint à un sous-ensemble de variables numériques et à un seuil binaire simplifié (`IQBP_MED >= 60.0`) pour valider rapidement l'ensemble du cycle MLOps.
+* **Prochaines étapes** : tester d'autres familles de modèles et pondérations de classes (`class_weight`), affiner les règles métier et enrichir le suivi de dérive avec des seuils d'alerte et des déclencheurs de réentraînement.
+
+## Sources de données
+
+* **Jeu de données ouvert (Données Québec / MELCCFP)** : *Suivi de la qualité de l'eau du fleuve et des rivières* — `https://www.donneesquebec.ca/recherche/fr/dataset/suivi-physicochimique-des-rivieres-et-du-fleuve`
+* **Référence méthodologique (IQBP)** : *Indice de qualité bactériologique et physicochimique (MELCCFP)* — `https://www.environnement.gouv.qc.ca/eau/eco_aqua/suivi_mil-aqua/indice-qualite-bacteriologique-physicochimique.htm`
+* **Portail cartographique** : *Atlas de l'eau (Gouvernement du Québec)* — `https://www.environnement.gouv.qc.ca/eau/atlas/index.htm`

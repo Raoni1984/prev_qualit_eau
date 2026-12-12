@@ -1,0 +1,112 @@
+{
+  "test_vs_train": {
+    "scenario": "test_vs_train",
+    "drifted_features_count": 0,
+    "drifted_features": [],
+    "features": {
+      "SUPERF_QC_KM2": {
+        "ref_mean": 0.0,
+        "cur_mean": 0.0,
+        "ref_median": 0.0,
+        "cur_median": 0.0,
+        "psi": 0.0,
+        "drift_detected": false
+      },
+      "SUPERF_TOT_KM2": {
+        "ref_mean": 0.0,
+        "cur_mean": 0.0,
+        "ref_median": 0.0,
+        "cur_median": 0.0,
+        "psi": 0.0,
+        "drift_detected": false
+      },
+      "PC_FORET": {
+        "ref_mean": 0.0,
+        "cur_mean": 0.0,
+        "ref_median": 0.0,
+        "cur_median": 0.0,
+        "psi": 0.0,
+        "drift_detected": false
+      },
+      "PC_AGRICOLE": {
+        "ref_mean": 0.0,
+        "cur_mean": 0.0,
+        "ref_median": 0.0,
+        "cur_median": 0.0,
+        "psi": 0.0,
+        "drift_detected": false
+      },
+      "PC_ANTHROPIQUE": {
+        "ref_mean": 0.0,
+        "cur_mean": 0.0,
+        "ref_median": 0.0,
+        "cur_median": 0.0,
+        "psi": 0.0,
+        "drift_detected": false
+      },
+      "PC_AQUATIQUE": {
+        "ref_mean": 0.0,
+        "cur_mean": 0.0,
+        "ref_median": 0.0,
+        "cur_median": 0.0,
+        "psi": 0.0,
+        "drift_detected": false
+      }
+    }
+  },
+  "simulated_drift_vs_train": {
+    "scenario": "simulated_drift_vs_train",
+    "drifted_features_count": 0,
+    "drifted_features": [],
+    "features": {
+      "SUPERF_QC_KM2": {
+        "ref_mean": 0.0,
+        "cur_mean": 0.0,
+        "ref_median": 0.0,
+        "cur_median": 0.0,
+        "psi": 0.0,
+        "drift_detected": false
+      },
+      "SUPERF_TOT_KM2": {
+        "ref_mean": 0.0,
+        "cur_mean": 0.0,
+        "ref_median": 0.0,
+        "cur_median": 0.0,
+        "psi": 0.0,
+        "drift_detected": false
+      },
+      "PC_FORET": {
+        "ref_mean": 0.0,
+        "cur_mean": 0.0,
+        "ref_median": 0.0,
+        "cur_median": 0.0,
+        "psi": 0.0,
+        "drift_detected": false
+      },
+      "PC_AGRICOLE": {
+        "ref_mean": 0.0,
+        "cur_mean": 0.0,
+        "ref_median": 0.0,
+        "cur_median": 0.0,
+        "psi": 0.0,
+        "drift_detected": false
+      },
+      "PC_ANTHROPIQUE": {
+        "ref_mean": 0.0,
+        "cur_mean": 0.0,
+        "ref_median": 0.0,
+        "cur_median": 0.0,
+        "psi": 0.0,
+        "drift_detected": false
+      },
+      "PC_AQUATIQUE": {
+        "ref_mean": 0.0,
+        "cur_mean": 0.0,
+        "ref_median": 0.0,
+        "cur_median": 0.0,
+        "psi": 0.0,
+        "drift_detected": false
+      }
+    }
+  }
+}
