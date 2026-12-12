@@ -70,6 +70,11 @@ def run_training() -> None:
 
     for run_name, model, params in candidates:
         with mlflow.start_run(run_name=run_name) as run:
+            # Vérifie qu'au moins deux classes sont présentes avant l'entraînement
+            if y_train.nunique() < 2:
+                raise ValueError(
+                    f"Impossible d'entraîner le modèle : 'y_train' ne contient qu'une seule classe ({y_train.unique().tolist()})."
+                )
             model.fit(X_train, y_train)
             preds = model.predict(X_test)
             proba = model.predict_proba(X_test)[:, 1]

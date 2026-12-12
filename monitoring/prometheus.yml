@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: "qualite_eau_api"
+    metrics_path: /metrics
+    static_configs:
+      # Se o Prometheus rodar no Docker e a API rodar no seu Windows/Mac (host):
+      - targets: ["host.docker.internal:8000"]

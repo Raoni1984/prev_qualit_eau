@@ -29,8 +29,21 @@ def impute_with_train_medians(
     return train_out, test_out
 
 
+def build_target(df: pd.DataFrame, feature_cols: list[str]) -> pd.Series:
+    """Construit la cible binaire à partir de IQBP_MED >= 60.0 si disponible."""
+    # Utilise le seuil officiel IQBP_MED >= 60.0 lorsque la colonne est présente
+    if "IQBP_MED" in df.columns and df["IQBP_MED"].notna().sum() > 0:
+        serie = pd.to_numeric(df["IQBP_MED"], errors="coerce")
+        seuil = 60.0
+    else:
+        serie = pd.to_numeric(df[feature_cols[0]], errors="coerce")
+        seuil = float(serie.median())
+
+    return (serie >= seuil).astype("Int64")
+
+
 def preprocess_dataframe(df: pd.DataFrame) -> pd.DataFrame:
-    # Conserve uniquement les colonnes numériques exploitables
+    """Prépare un DataFrame exploitable en conservant les variables numériques sans NaN."""
     num_df = df.select_dtypes(include=["number"]).copy()
     num_df = num_df.dropna(axis=1, how="all")
 
@@ -42,15 +55,17 @@ def preprocess_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     work_df = num_df[feature_cols].copy()
 
     for col in feature_cols:
-        work_df[col] = work_df[col].fillna(work_df[col].median())
+        mediana = work_df[col].median()
+        work_df[col] = work_df[col].fillna(0.0 if pd.isna(mediana) else mediana)
 
-    # Cible binaire basée sur la médiane de la première variable numérique
-    seuil = work_df[feature_cols[0]].median()
-    work_df["target"] = (work_df[feature_cols[0]] >= seuil).astype(int)
+    work_df["target"] = build_target(df.loc[work_df.index], feature_cols)
+    work_df = work_df.dropna(subset=["target"]).copy()
+    work_df["target"] = work_df["target"].astype(int)
     return work_df.dropna().reset_index(drop=True)
 
 
 def run_preprocessing() -> None:
+    """Exécute la préparation des données et génère les ensembles d'entraînement et de test."""
     logger.info("Chargement de %s", IN_PATH)
     df = pd.read_csv(IN_PATH, low_memory=False)
 
@@ -62,19 +77,33 @@ def run_preprocessing() -> None:
     feature_cols = list(num_df.columns[:6])
     work_df = num_df[feature_cols].copy()
 
-    seuil = work_df[feature_cols[0]].median()
-    work_df["target"] = (work_df[feature_cols[0]] >= seuil).astype(int)
-    work_df = work_df.dropna(subset=["target"]).reset_index(drop=True)
+    work_df["target"] = build_target(df.loc[work_df.index], feature_cols)
+    work_df = work_df.dropna(subset=["target"]).copy()
+    work_df["target"] = work_df["target"].astype(int)
+    work_df = work_df.reset_index(drop=True)
+
+    # Garantit qu'au moins deux classes sont présentes avant la séparation stratifiée
+    if work_df["target"].nunique() < 2:
+        raise ValueError(
+            "La cible 'target' doit contenir au moins deux classes pour l'entraînement."
+        )
 
     train_raw, test_raw = train_test_split(
-        work_df, test_size=0.2, random_state=42, stratify=work_df["target"]
+        work_df,
+        test_size=0.2,
+        random_state=42,
+        stratify=work_df["target"],
     )
 
     train_df, test_df = impute_with_train_medians(train_raw, test_raw, feature_cols)
 
     train_df.to_csv(TRAIN_PATH, index=False)
     test_df.to_csv(TEST_PATH, index=False)
-    logger.info("Train (%d lignes) et Test (%d lignes) enregistrés sans NaN.", len(train_df), len(test_df))
+    logger.info(
+        "Train (%d lignes) et Test (%d lignes) enregistrés sans NaN.",
+        len(train_df),
+        len(test_df),
+    )
 
 
 if __name__ == "__main__":

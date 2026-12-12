@@ -25,23 +25,18 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           pip install pytest coverage ruff
 
-      - name: Préparer les données et entraîner le modèle pour les tests
-        run: |
-          python -m src.preprocessing.preprocess
-          python -m src.training.train
-
-      - name: Exécuter les tests avec mesure de couverture
-        run: |
-          coverage run -m pytest
-          coverage report -m
-
       - name: Vérifier la qualité du code (Ruff)
         run: ruff check .
 
+      - name: Préparer les données et entraîner le modèle pour les tests
+        run: |
+          PYTHONPATH=. python -m src.preprocessing.preprocess
+          PYTHONPATH=. python -m src.training.train
+
       - name: Exécuter les tests avec mesure de couverture
         run: |
-          coverage run -m pytest
-          coverage report -m
+          PYTHONPATH=. coverage run -m pytest
+          PYTHONPATH=. coverage report -m
 
       - name: Configurer Docker Buildx
         uses: docker/setup-buildx-action@v3
