@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: "qualite_eau_api"
+    metrics_path: /metrics
+    static_configs:
+      # Cible Docker Compose : service 'api' sur le port 8000
+      - targets: ["api:8000"]
+      # Alternative si Prometheus tourne dans Docker et l'API directement sur l'hôte :
+      # - targets: ["host.docker.internal:8000"]

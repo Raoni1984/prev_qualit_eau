@@ -14,7 +14,7 @@ jobs:
       - name: Récupérer le code source
         uses: actions/checkout@v4
 
-      - name: Installer Python 3.12+
+      - name: Installer Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -22,21 +22,27 @@ jobs:
       - name: Installer les dépendances et outils de qualité/tests
         run: |
           python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          pip install pytest coverage ruff
+          pip install -r requirements.txt
 
       - name: Vérifier la qualité du code (Ruff)
         run: ruff check .
 
-      - name: Préparer les données et entraîner le modèle pour les tests
+      - name: Exécuter le pipeline de données et d'entraînement (si données brutes présentes)
         run: |
-          PYTHONPATH=. python -m src.preprocessing.preprocess
-          PYTHONPATH=. python -m src.training.train
+          if [ -f data/raw/IQBP_csv/stations_p.csv ] && [ -f data/raw/IQBP_csv/ad_s.csv ]; then
+            PYTHONPATH=. python -m src.ingestion.ingest
+            PYTHONPATH=. python -m src.preprocessing.preprocess
+            PYTHONPATH=. python -m src.features.build_features
+            PYTHONPATH=. python -m src.training.train
+            PYTHONPATH=. python -m src.monitoring.drift
+          else
+            echo "Données brutes non présentes dans le dépôt Git : exécution des tests unitaires et d'intégration."
+          fi
 
       - name: Exécuter les tests avec mesure de couverture
         run: |
-          PYTHONPATH=. coverage run -m pytest
-          PYTHONPATH=. coverage report -m
+          PYTHONPATH=. coverage run -m pytest -v
+          PYTHONPATH=. coverage report -m --fail-under=75
 
       - name: Configurer Docker Buildx
         uses: docker/setup-buildx-action@v3

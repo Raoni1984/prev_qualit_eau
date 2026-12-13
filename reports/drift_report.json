@@ -1,112 +1,514 @@
 {
+  "timestamp_utc": "2026-12-13T01:33:07.025120+00:00",
   "test_vs_train": {
     "scenario": "test_vs_train",
-    "drifted_features_count": 0,
-    "drifted_features": [],
+    "reference_rows": 7258,
+    "current_rows": 1339,
+    "drifted_features_count": 1,
+    "drifted_features": [
+      "NH3_MED_MGL"
+    ],
+    "warning_features": [
+      "NOX_MED_MGL",
+      "NTOT_MED_MGL"
+    ],
+    "impact_analysis": {
+      "severity": "elevee",
+      "max_psi": 1.444,
+      "consequences": "Dérive marquée détectée sur ['NH3_MED_MGL'] (PSI max = 1.4440). Un changement de distribution des entrées P(X) (ex. changement de seuil analytique ou épisode de crue/ruissellement) peut affecter les prédictions autour du seuil IQBP_MED >= 60.0 ; toutefois, une dérive des entrées ne prouve pas à elle seule une baisse de performance.",
+      "corrective_action": "Vérifier l'origine métier/analytique des variables en dérive, contrôler la stabilité des métriques sur données récentes labellisées et déclencher un réentraînement si le F1-score chute."
+    },
     "features": {
-      "SUPERF_QC_KM2": {
-        "ref_mean": 0.0,
-        "cur_mean": 0.0,
-        "ref_median": 0.0,
-        "cur_median": 0.0,
-        "psi": 0.0,
-        "drift_detected": false
+      "NH3_MED_MGL": {
+        "ref_mean": 0.0369,
+        "cur_mean": 0.0407,
+        "ref_median": 0.02,
+        "cur_median": 0.018,
+        "psi": 1.444,
+        "ks_pvalue": 0.0,
+        "drift_detected": true,
+        "warning": false
       },
-      "SUPERF_TOT_KM2": {
-        "ref_mean": 0.0,
-        "cur_mean": 0.0,
-        "ref_median": 0.0,
-        "cur_median": 0.0,
-        "psi": 0.0,
-        "drift_detected": false
+      "CHLA_MED_UGL": {
+        "ref_mean": 2.7982,
+        "cur_mean": 2.768,
+        "ref_median": 2.07,
+        "cur_median": 2.07,
+        "psi": 0.0046,
+        "ks_pvalue": 0.82473,
+        "drift_detected": false,
+        "warning": false
+      },
+      "CF_MED_UFC": {
+        "ref_mean": 322.2643,
+        "cur_mean": 220.0228,
+        "ref_median": 106.0,
+        "cur_median": 88.0,
+        "psi": 0.0465,
+        "ks_pvalue": 5e-06,
+        "drift_detected": false,
+        "warning": false
+      },
+      "MES_MED_MGL": {
+        "ref_mean": 8.7424,
+        "cur_mean": 6.6644,
+        "ref_median": 5.0,
+        "cur_median": 4.0,
+        "psi": 0.0813,
+        "ks_pvalue": 0.0,
+        "drift_detected": false,
+        "warning": false
+      },
+      "NOX_MED_MGL": {
+        "ref_mean": 0.5555,
+        "cur_mean": 0.7216,
+        "ref_median": 0.24,
+        "cur_median": 0.24,
+        "psi": 0.1118,
+        "ks_pvalue": 0.0,
+        "drift_detected": false,
+        "warning": true
+      },
+      "PTOT_MED_MGL": {
+        "ref_mean": 0.0447,
+        "cur_mean": 0.0453,
+        "ref_median": 0.024,
+        "cur_median": 0.024,
+        "psi": 0.0166,
+        "ks_pvalue": 0.217564,
+        "drift_detected": false,
+        "warning": false
+      },
+      "NTOT_MED_MGL": {
+        "ref_mean": 0.8479,
+        "cur_mean": 1.027,
+        "ref_median": 0.475,
+        "cur_median": 0.51,
+        "psi": 0.1837,
+        "ks_pvalue": 0.0,
+        "drift_detected": false,
+        "warning": true
+      },
+      "SUPERF_QC_KM2": {
+        "ref_mean": 2395.5293,
+        "cur_mean": 2270.2116,
+        "ref_median": 267.49,
+        "cur_median": 267.49,
+        "psi": 0.0159,
+        "ks_pvalue": 0.003802,
+        "drift_detected": false,
+        "warning": false
       },
       "PC_FORET": {
-        "ref_mean": 0.0,
-        "cur_mean": 0.0,
-        "ref_median": 0.0,
-        "cur_median": 0.0,
-        "psi": 0.0,
-        "drift_detected": false
+        "ref_mean": 49.8099,
+        "cur_mean": 49.7825,
+        "ref_median": 52.6,
+        "cur_median": 52.6,
+        "psi": 0.0073,
+        "ks_pvalue": 0.729919,
+        "drift_detected": false,
+        "warning": false
       },
       "PC_AGRICOLE": {
-        "ref_mean": 0.0,
-        "cur_mean": 0.0,
-        "ref_median": 0.0,
-        "cur_median": 0.0,
-        "psi": 0.0,
-        "drift_detected": false
+        "ref_mean": 26.6024,
+        "cur_mean": 25.7014,
+        "ref_median": 19.0,
+        "cur_median": 19.0,
+        "psi": 0.0141,
+        "ks_pvalue": 0.238297,
+        "drift_detected": false,
+        "warning": false
       },
       "PC_ANTHROPIQUE": {
-        "ref_mean": 0.0,
-        "cur_mean": 0.0,
-        "ref_median": 0.0,
-        "cur_median": 0.0,
-        "psi": 0.0,
-        "drift_detected": false
+        "ref_mean": 4.9701,
+        "cur_mean": 5.7332,
+        "ref_median": 2.9,
+        "cur_median": 2.9,
+        "psi": 0.0075,
+        "ks_pvalue": 0.195138,
+        "drift_detected": false,
+        "warning": false
       },
       "PC_AQUATIQUE": {
-        "ref_mean": 0.0,
-        "cur_mean": 0.0,
-        "ref_median": 0.0,
-        "cur_median": 0.0,
-        "psi": 0.0,
-        "drift_detected": false
+        "ref_mean": 2.8651,
+        "cur_mean": 2.8381,
+        "ref_median": 1.3,
+        "cur_median": 1.3,
+        "psi": 0.0147,
+        "ks_pvalue": 0.122873,
+        "drift_detected": false,
+        "warning": false
       }
     }
   },
   "simulated_drift_vs_train": {
     "scenario": "simulated_drift_vs_train",
-    "drifted_features_count": 0,
-    "drifted_features": [],
+    "reference_rows": 7258,
+    "current_rows": 1339,
+    "drifted_features_count": 7,
+    "drifted_features": [
+      "NH3_MED_MGL",
+      "CF_MED_UFC",
+      "MES_MED_MGL",
+      "NOX_MED_MGL",
+      "PTOT_MED_MGL",
+      "PC_FORET",
+      "PC_AGRICOLE"
+    ],
+    "warning_features": [
+      "NTOT_MED_MGL"
+    ],
+    "impact_analysis": {
+      "severity": "elevee",
+      "max_psi": 10.9603,
+      "consequences": "Dérive marquée détectée sur ['NH3_MED_MGL', 'CF_MED_UFC', 'MES_MED_MGL', 'NOX_MED_MGL', 'PTOT_MED_MGL', 'PC_FORET', 'PC_AGRICOLE'] (PSI max = 10.9603). Un changement de distribution des entrées P(X) (ex. changement de seuil analytique ou épisode de crue/ruissellement) peut affecter les prédictions autour du seuil IQBP_MED >= 60.0 ; toutefois, une dérive des entrées ne prouve pas à elle seule une baisse de performance.",
+      "corrective_action": "Vérifier l'origine métier/analytique des variables en dérive, contrôler la stabilité des métriques sur données récentes labellisées et déclencher un réentraînement si le F1-score chute."
+    },
     "features": {
-      "SUPERF_QC_KM2": {
-        "ref_mean": 0.0,
-        "cur_mean": 0.0,
-        "ref_median": 0.0,
-        "cur_median": 0.0,
-        "psi": 0.0,
-        "drift_detected": false
+      "NH3_MED_MGL": {
+        "ref_mean": 0.0369,
+        "cur_mean": 0.154,
+        "ref_median": 0.02,
+        "cur_median": 0.0904,
+        "psi": 10.9603,
+        "ks_pvalue": 0.0,
+        "drift_detected": true,
+        "warning": false
       },
-      "SUPERF_TOT_KM2": {
-        "ref_mean": 0.0,
-        "cur_mean": 0.0,
-        "ref_median": 0.0,
-        "cur_median": 0.0,
-        "psi": 0.0,
-        "drift_detected": false
+      "CHLA_MED_UGL": {
+        "ref_mean": 2.7982,
+        "cur_mean": 2.768,
+        "ref_median": 2.07,
+        "cur_median": 2.07,
+        "psi": 0.0046,
+        "ks_pvalue": 0.82473,
+        "drift_detected": false,
+        "warning": false
+      },
+      "CF_MED_UFC": {
+        "ref_mean": 322.2643,
+        "cur_mean": 950.0797,
+        "ref_median": 106.0,
+        "cur_median": 488.0,
+        "psi": 7.5208,
+        "ks_pvalue": 0.0,
+        "drift_detected": true,
+        "warning": false
+      },
+      "MES_MED_MGL": {
+        "ref_mean": 8.7424,
+        "cur_mean": 21.9945,
+        "ref_median": 5.0,
+        "cur_median": 15.6,
+        "psi": 7.4689,
+        "ks_pvalue": 0.0,
+        "drift_detected": true,
+        "warning": false
+      },
+      "NOX_MED_MGL": {
+        "ref_mean": 0.5555,
+        "cur_mean": 1.6488,
+        "ref_median": 0.24,
+        "cur_median": 0.782,
+        "psi": 7.4921,
+        "ks_pvalue": 0.0,
+        "drift_detected": true,
+        "warning": false
+      },
+      "PTOT_MED_MGL": {
+        "ref_mean": 0.0447,
+        "cur_mean": 0.1296,
+        "ref_median": 0.024,
+        "cur_median": 0.0828,
+        "psi": 7.5641,
+        "ks_pvalue": 0.0,
+        "drift_detected": true,
+        "warning": false
+      },
+      "NTOT_MED_MGL": {
+        "ref_mean": 0.8479,
+        "cur_mean": 1.027,
+        "ref_median": 0.475,
+        "cur_median": 0.51,
+        "psi": 0.1837,
+        "ks_pvalue": 0.0,
+        "drift_detected": false,
+        "warning": true
+      },
+      "SUPERF_QC_KM2": {
+        "ref_mean": 2395.5293,
+        "cur_mean": 2270.2116,
+        "ref_median": 267.49,
+        "cur_median": 267.49,
+        "psi": 0.0159,
+        "ks_pvalue": 0.003802,
+        "drift_detected": false,
+        "warning": false
       },
       "PC_FORET": {
-        "ref_mean": 0.0,
-        "cur_mean": 0.0,
-        "ref_median": 0.0,
-        "cur_median": 0.0,
-        "psi": 0.0,
-        "drift_detected": false
+        "ref_mean": 49.8099,
+        "cur_mean": 31.106,
+        "ref_median": 52.6,
+        "cur_median": 32.6,
+        "psi": 1.6178,
+        "ks_pvalue": 0.0,
+        "drift_detected": true,
+        "warning": false
       },
       "PC_AGRICOLE": {
-        "ref_mean": 0.0,
-        "cur_mean": 0.0,
-        "ref_median": 0.0,
-        "cur_median": 0.0,
-        "psi": 0.0,
-        "drift_detected": false
+        "ref_mean": 26.6024,
+        "cur_mean": 45.2609,
+        "ref_median": 19.0,
+        "cur_median": 39.0,
+        "psi": 5.115,
+        "ks_pvalue": 0.0,
+        "drift_detected": true,
+        "warning": false
       },
       "PC_ANTHROPIQUE": {
-        "ref_mean": 0.0,
-        "cur_mean": 0.0,
-        "ref_median": 0.0,
-        "cur_median": 0.0,
-        "psi": 0.0,
-        "drift_detected": false
+        "ref_mean": 4.9701,
+        "cur_mean": 5.7332,
+        "ref_median": 2.9,
+        "cur_median": 2.9,
+        "psi": 0.0075,
+        "ks_pvalue": 0.195138,
+        "drift_detected": false,
+        "warning": false
       },
       "PC_AQUATIQUE": {
-        "ref_mean": 0.0,
-        "cur_mean": 0.0,
-        "ref_median": 0.0,
-        "cur_median": 0.0,
-        "psi": 0.0,
-        "drift_detected": false
+        "ref_mean": 2.8651,
+        "cur_mean": 2.8381,
+        "ref_median": 1.3,
+        "cur_median": 1.3,
+        "psi": 0.0147,
+        "ks_pvalue": 0.122873,
+        "drift_detected": false,
+        "warning": false
       }
     }
+  },
+  "model_performance_drift": {
+    "available": true,
+    "drop_threshold": 0.05,
+    "splits": {
+      "train_ref": {
+        "accuracy": 0.9773,
+        "precision": 0.9712,
+        "recall": 0.989,
+        "specificity": 0.9621,
+        "f1": 0.98,
+        "confusion_matrix": {
+          "tn": 3046,
+          "fp": 120,
+          "fn": 45,
+          "tp": 4047
+        },
+        "roc_auc": 0.9977
+      },
+      "test_recent": {
+        "accuracy": 0.9612,
+        "precision": 0.9704,
+        "recall": 0.9601,
+        "specificity": 0.9626,
+        "f1": 0.9652,
+        "confusion_matrix": {
+          "tn": 566,
+          "fp": 22,
+          "fn": 30,
+          "tp": 721
+        },
+        "roc_auc": 0.9945
+      },
+      "val_intermediaire": {
+        "accuracy": 0.9681,
+        "precision": 0.9742,
+        "recall": 0.9679,
+        "specificity": 0.9683,
+        "f1": 0.9711,
+        "confusion_matrix": {
+          "tn": 367,
+          "fp": 12,
+          "fn": 15,
+          "tp": 453
+        },
+        "roc_auc": 0.9956
+      }
+    },
+    "recent_f1_drop_vs_train": 0.0148,
+    "recent_performance_drift_detected": false,
+    "simulated_concept_drift": {
+      "description": "Durcissement simulé des seuils sur PTOT_MED_MGL > 0.020 et NOX_MED_MGL > 0.40 modifiant P(Y|X).",
+      "metrics": {
+        "accuracy": 0.817,
+        "precision": 0.6703,
+        "recall": 1.0,
+        "specificity": 0.7087,
+        "f1": 0.8026,
+        "confusion_matrix": {
+          "tn": 596,
+          "fp": 245,
+          "fn": 0,
+          "tp": 498
+        },
+        "roc_auc": 0.9862
+      },
+      "f1_drop_vs_train": 0.1774,
+      "performance_drift_detected": true
+    },
+    "interpretation": "Sur les données récentes (test >= 2023), malgré la dérive d'entrée sur NH3_MED_MGL (seuil analytique), le F1-score reste élevé (aucun Model Performance Drift). En revanche, un Concept Drift modifiant P(Y|X) dégrade immédiatement le F1-score."
+  },
+  "live_api_drift": {
+    "scenario": "live_api_vs_train",
+    "reference_rows": 7258,
+    "current_rows": 9,
+    "drifted_features_count": 12,
+    "drifted_features": [
+      "NH3_MED_MGL",
+      "CHLA_MED_UGL",
+      "CF_MED_UFC",
+      "MES_MED_MGL",
+      "NOX_MED_MGL",
+      "PTOT_MED_MGL",
+      "NTOT_MED_MGL",
+      "SUPERF_QC_KM2",
+      "PC_FORET",
+      "PC_AGRICOLE",
+      "PC_ANTHROPIQUE",
+      "PC_AQUATIQUE"
+    ],
+    "warning_features": [],
+    "impact_analysis": {
+      "severity": "elevee",
+      "max_psi": 6.5747,
+      "consequences": "Dérive marquée détectée sur ['NH3_MED_MGL', 'CHLA_MED_UGL', 'CF_MED_UFC', 'MES_MED_MGL', 'NOX_MED_MGL', 'PTOT_MED_MGL', 'NTOT_MED_MGL', 'SUPERF_QC_KM2', 'PC_FORET', 'PC_AGRICOLE', 'PC_ANTHROPIQUE', 'PC_AQUATIQUE'] (PSI max = 6.5747). Un changement de distribution des entrées P(X) (ex. changement de seuil analytique ou épisode de crue/ruissellement) peut affecter les prédictions autour du seuil IQBP_MED >= 60.0 ; toutefois, une dérive des entrées ne prouve pas à elle seule une baisse de performance.",
+      "corrective_action": "Vérifier l'origine métier/analytique des variables en dérive, contrôler la stabilité des métriques sur données récentes labellisées et déclencher un réentraînement si le F1-score chute."
+    },
+    "features": {
+      "NH3_MED_MGL": {
+        "ref_mean": 0.0369,
+        "cur_mean": 0.0251,
+        "ref_median": 0.02,
+        "cur_median": 0.02,
+        "psi": 2.1875,
+        "ks_pvalue": 0.501575,
+        "drift_detected": true,
+        "warning": false
+      },
+      "CHLA_MED_UGL": {
+        "ref_mean": 2.7982,
+        "cur_mean": 2.0933,
+        "ref_median": 2.07,
+        "cur_median": 2.1,
+        "psi": 4.8213,
+        "ks_pvalue": 0.532144,
+        "drift_detected": true,
+        "warning": false
+      },
+      "CF_MED_UFC": {
+        "ref_mean": 322.2643,
+        "cur_mean": 76.5556,
+        "ref_median": 106.0,
+        "cur_median": 85.0,
+        "psi": 6.3727,
+        "ks_pvalue": 0.088007,
+        "drift_detected": true,
+        "warning": false
+      },
+      "MES_MED_MGL": {
+        "ref_mean": 8.7424,
+        "cur_mean": 5.0889,
+        "ref_median": 5.0,
+        "cur_median": 4.0,
+        "psi": 6.1558,
+        "ks_pvalue": 0.123198,
+        "drift_detected": true,
+        "warning": false
+      },
+      "NOX_MED_MGL": {
+        "ref_mean": 0.5555,
+        "cur_mean": 0.49,
+        "ref_median": 0.24,
+        "cur_median": 0.24,
+        "psi": 6.5747,
+        "ks_pvalue": 0.455491,
+        "drift_detected": true,
+        "warning": false
+      },
+      "PTOT_MED_MGL": {
+        "ref_mean": 0.0447,
+        "cur_mean": 0.0416,
+        "ref_median": 0.024,
+        "cur_median": 0.025,
+        "psi": 5.9552,
+        "ks_pvalue": 0.424243,
+        "drift_detected": true,
+        "warning": false
+      },
+      "NTOT_MED_MGL": {
+        "ref_mean": 0.8479,
+        "cur_mean": 0.7661,
+        "ref_median": 0.475,
+        "cur_median": 0.48,
+        "psi": 4.4562,
+        "ks_pvalue": 0.257239,
+        "drift_detected": true,
+        "warning": false
+      },
+      "SUPERF_QC_KM2": {
+        "ref_mean": 2395.5293,
+        "cur_mean": 227.0522,
+        "ref_median": 267.49,
+        "cur_median": 186.41,
+        "psi": 5.2479,
+        "ks_pvalue": 0.274108,
+        "drift_detected": true,
+        "warning": false
+      },
+      "PC_FORET": {
+        "ref_mean": 49.8099,
+        "cur_mean": 49.9333,
+        "ref_median": 52.6,
+        "cur_median": 52.6,
+        "psi": 5.1783,
+        "ks_pvalue": 0.629641,
+        "drift_detected": true,
+        "warning": false
+      },
+      "PC_AGRICOLE": {
+        "ref_mean": 26.6024,
+        "cur_mean": 22.4444,
+        "ref_median": 19.0,
+        "cur_median": 19.0,
+        "psi": 5.4126,
+        "ks_pvalue": 0.525087,
+        "drift_detected": true,
+        "warning": false
+      },
+      "PC_ANTHROPIQUE": {
+        "ref_mean": 4.9701,
+        "cur_mean": 3.5222,
+        "ref_median": 2.9,
+        "cur_median": 2.9,
+        "psi": 3.6419,
+        "ks_pvalue": 0.840364,
+        "drift_detected": true,
+        "warning": false
+      },
+      "PC_AQUATIQUE": {
+        "ref_mean": 2.8651,
+        "cur_mean": 1.8111,
+        "ref_median": 1.3,
+        "cur_median": 1.3,
+        "psi": 5.0032,
+        "ks_pvalue": 0.649238,
+        "drift_detected": true,
+        "warning": false
+      }
+    },
+    "available": true,
+    "samples": 9
+  },
+  "auto_retrain_triggered": {
+    "triggered": false
   }
 }

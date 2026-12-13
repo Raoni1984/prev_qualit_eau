@@ -1,0 +1,16 @@
+{
+  "api_requests_total": 14.0,
+  "api_errors_total": 1.0,
+  "api_error_rate": 0.0714,
+  "api_latency_avg_ms": 61.07,
+  "api_latency_p95_ms": 251.02,
+  "api_latency_max_ms": 483.57,
+  "api_uptime_seconds": 218.86,
+  "api_model_loaded": 1.0,
+  "api_process_memory_mb": 0.0,
+  "api_process_cpu_seconds_total": 9.1094,
+  "model_predictions_total{classe=\"0\"}": 3.0,
+  "model_predictions_total{classe=\"1\"}": 3.0,
+  "model_prediction_proba_avg": 0.481,
+  "model_version_info{model_name=\"modele-qualite-eau\",alias=\"champion\",version=\"12\"}": 1.0
+}

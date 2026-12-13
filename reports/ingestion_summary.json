@@ -1,0 +1,28 @@
+{
+  "timestamp_utc": "2026-12-12T08:19:01.203249+00:00",
+  "sources": {
+    "stations_p": {
+      "path": "data\\raw\\IQBP_csv\\stations_p.csv",
+      "rows": 12979,
+      "cols": 87
+    },
+    "ad_s": {
+      "path": "data\\raw\\IQBP_csv\\ad_s.csv",
+      "rows": 1640,
+      "cols": 13
+    },
+    "national_sites_reference": {
+      "path": "data\\raw\\Water-Qual-Eau-Sites-National.csv",
+      "rows": 395
+    }
+  },
+  "join": {
+    "key": "NO_BQMA",
+    "type": "left",
+    "merged_rows": 12979,
+    "merged_cols": 99,
+    "drainage_matched_rows": 11311,
+    "drainage_match_rate_pct": 87.15
+  },
+  "output_path": "data\\processed\\raw_clean.csv"
+}

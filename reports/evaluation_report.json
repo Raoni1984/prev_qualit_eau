@@ -1,0 +1,81 @@
+{
+  "timestamp_utc": "2026-12-13T01:29:11.849422+00:00",
+  "model_uri": "models:/modele-qualite-eau@champion",
+  "champion_version": "12",
+  "champion_run_id": "3fed743616bc4e0ab9813e5594878234",
+  "splits": {
+    "train": {
+      "accuracy": 0.9773,
+      "precision": 0.9712,
+      "recall": 0.989,
+      "specificity": 0.9621,
+      "f1": 0.98,
+      "confusion_matrix": {
+        "tn": 3046,
+        "fp": 120,
+        "fn": 45,
+        "tp": 4047
+      },
+      "roc_auc": 0.9977
+    },
+    "val": {
+      "accuracy": 0.9681,
+      "precision": 0.9742,
+      "recall": 0.9679,
+      "specificity": 0.9683,
+      "f1": 0.9711,
+      "confusion_matrix": {
+        "tn": 367,
+        "fp": 12,
+        "fn": 15,
+        "tp": 453
+      },
+      "roc_auc": 0.9956
+    },
+    "test": {
+      "accuracy": 0.9612,
+      "precision": 0.9704,
+      "recall": 0.9601,
+      "specificity": 0.9626,
+      "f1": 0.9652,
+      "confusion_matrix": {
+        "tn": 566,
+        "fp": 22,
+        "fn": 30,
+        "tp": 721
+      },
+      "roc_auc": 0.9945
+    }
+  },
+  "overfitting_check": {
+    "train_minus_test_f1": 0.0148,
+    "status": "acceptable"
+  },
+  "quality_gate": {
+    "passed": true,
+    "failures": []
+  },
+  "error_analysis_test": {
+    "total_samples": 1339,
+    "total_errors": 52,
+    "error_rate": 0.0388,
+    "false_positives_count": 22,
+    "false_negatives_count": 30,
+    "uncertain_zone_40_60_count": 28,
+    "false_positives_mean_profile": {
+      "NH3_MED_MGL": 0.0238,
+      "CF_MED_UFC": 314.5,
+      "CHLA_MED_UGL": 2.1659,
+      "PTOT_MED_MGL": 0.025,
+      "PC_AGRICOLE": 16.35
+    },
+    "false_negatives_mean_profile": {
+      "NH3_MED_MGL": 0.0433,
+      "CF_MED_UFC": 238.95,
+      "CHLA_MED_UGL": 2.899,
+      "PTOT_MED_MGL": 0.0339,
+      "PC_AGRICOLE": 20.8867
+    }
+  },
+  "figure_path": "reports\\figures\\model_evaluation.png"
+}

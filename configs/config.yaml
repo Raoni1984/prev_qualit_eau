@@ -1,0 +1,76 @@
+project:
+  name: "Qualite Eau MELCCFP - MLOps"
+  version: "2.0.0"
+
+paths:
+  raw_dir: "data/raw"
+  stations_file: "data/raw/IQBP_csv/stations_p.csv"
+  drainage_file: "data/raw/IQBP_csv/ad_s.csv"
+  national_sites_file: "data/raw/Water-Qual-Eau-Sites-National.csv"
+  raw_clean_path: "data/processed/raw_clean.csv"
+  processed_dir: "data/processed"
+  train_path: "data/processed/train.csv"
+  val_path: "data/processed/val.csv"
+  test_path: "data/processed/test.csv"
+  train_medians_path: "data/processed/train_medians.json"
+  features_dir: "data/features"
+  train_features_path: "data/features/train_features.csv"
+  val_features_path: "data/features/val_features.csv"
+  test_features_path: "data/features/test_features.csv"
+  reports_dir: "reports"
+  figures_dir: "reports/figures"
+  logs_dir: "logs"
+
+data:
+  join_key: "NO_BQMA"
+  target_source_col: "IQBP_MED"
+  target_threshold: 60.0
+  year_col: "ANNEE"
+  temporal_split:
+    train_max_year: 2020
+    val_max_year: 2022
+  base_features:
+    - "NH3_MED_MGL"
+    - "CHLA_MED_UGL"
+    - "CF_MED_UFC"
+    - "MES_MED_MGL"
+    - "NOX_MED_MGL"
+    - "PTOT_MED_MGL"
+    - "NTOT_MED_MGL"
+    - "SUPERF_QC_KM2"
+    - "PC_FORET"
+    - "PC_AGRICOLE"
+    - "PC_ANTHROPIQUE"
+    - "PC_AQUATIQUE"
+  engineered_features:
+    - "LOG1P_CF"
+    - "LOG1P_NH3"
+    - "LOG1P_PTOT"
+    - "RATIO_N_P"
+    - "PRESSION_ANTHROPIQUE_TOTALE"
+    - "RATIO_AGRI_FORET"
+
+training:
+  tracking_uri: "sqlite:///mlruns/mlflow.db"
+  experiment_name: "qualite_eau_mlops"
+  model_name: "modele-qualite-eau"
+  champion_alias: "champion"
+  random_state: 42
+  primary_metric: "f1"
+  quality_gate:
+    min_accuracy: 0.85
+    min_f1: 0.85
+    min_roc_auc: 0.90
+
+monitoring:
+  psi_bins: 10
+  psi_warning_threshold: 0.10
+  psi_alert_threshold: 0.20
+  psi_severe_threshold: 0.25
+  ks_alpha: 0.01
+  performance_drop_threshold: 0.05
+
+api:
+  host: "127.0.0.1"
+  port: 8000
+  metrics_url: "http://127.0.0.1:8000/metrics"

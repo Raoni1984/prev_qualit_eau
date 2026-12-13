@@ -1,9 +1,15 @@
 pandas
+numpy
+scipy
 scikit-learn
 mlflow
 fastapi
 uvicorn
 pydantic
-evidently
+pyyaml
+httpx
+matplotlib
+python-pptx
 pytest
+coverage
 ruff
