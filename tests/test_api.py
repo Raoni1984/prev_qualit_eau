@@ -102,9 +102,17 @@ def test_predire_valid_payload_increments_class_counters(monkeypatch):
     assert after_0 == before_0 + 1
 
 
+import pytest
+from mlflow.exceptions import MlflowException
+
+
 def test_predire_with_champion_model_if_available():
     """Vérifie que le modèle @champion réel prédit sans erreur sur un échantillon valide."""
-    api_main.load_champion_model()
+    try:
+        api_main.load_champion_model()
+    except MlflowException as exc:
+        pytest.skip(f"Modèle @champion indisponible dans cet environnement : {exc}")
+
     before_0, before_1 = _parse_class_counts(client.get("/metrics").text)
     response = client.post("/predire", json=VALID_SAMPLE_PAYLOAD)
     assert response.status_code == 200
