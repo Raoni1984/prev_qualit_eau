@@ -1,8 +1,8 @@
 import json
 import logging
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, Request, build_opener
 

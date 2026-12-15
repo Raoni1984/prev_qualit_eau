@@ -1,19 +1,19 @@
-from collections import deque
-from contextlib import asynccontextmanager
 import ctypes
-from datetime import UTC, datetime
 import json
 import os
-from pathlib import Path
 import time
 import uuid
+from collections import deque
+from contextlib import asynccontextmanager
+from datetime import UTC, datetime
+from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request, Response
 import mlflow
 import mlflow.sklearn
-from mlflow.exceptions import MlflowException
 import numpy as np
 import pandas as pd
+from fastapi import FastAPI, HTTPException, Request, Response
+from mlflow.exceptions import MlflowException
 from pydantic import BaseModel, Field
 
 from src.config import ALL_MODEL_FEATURES

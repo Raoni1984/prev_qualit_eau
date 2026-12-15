@@ -1,6 +1,10 @@
 import numpy as np
 
-from src.evaluation.evaluate import analyze_errors, check_quality_gate, compute_classification_metrics
+from src.evaluation.evaluate import (
+    analyze_errors,
+    check_quality_gate,
+    compute_classification_metrics,
+)
 from src.training.rollback import list_model_versions
 
 

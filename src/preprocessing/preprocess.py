@@ -205,9 +205,9 @@ def run_preprocessing(
         "missing_values_before_imputation": missing_before_imputation,
         "train_medians": medians,
         "splits": {
-            "train": {"rows": int(len(train_df)), "target_positive_rate": round(float(train_df["target"].mean()), 4)},
-            "val": {"rows": int(len(val_df)), "target_positive_rate": round(float(val_df["target"].mean()), 4)},
-            "test": {"rows": int(len(test_df)), "target_positive_rate": round(float(test_df["target"].mean()), 4)},
+            "train": {"rows": len(train_df), "target_positive_rate": round(float(train_df["target"].mean()), 4)},
+            "val": {"rows": len(val_df), "target_positive_rate": round(float(val_df["target"].mean()), 4)},
+            "test": {"rows": len(test_df), "target_positive_rate": round(float(test_df["target"].mean()), 4)},
         },
     }
     summary_path.parent.mkdir(parents=True, exist_ok=True)

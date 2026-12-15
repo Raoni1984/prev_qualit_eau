@@ -1,14 +1,14 @@
 import argparse
-from datetime import UTC, datetime
 import json
 import logging
+from datetime import UTC, datetime
 from pathlib import Path
 
 import mlflow
 import mlflow.sklearn
-from mlflow.exceptions import MlflowException
 import numpy as np
 import pandas as pd
+from mlflow.exceptions import MlflowException
 from scipy import stats
 
 from src.config import BASE_FEATURES
@@ -184,8 +184,8 @@ def evaluate_drift(ref_df: pd.DataFrame, cur_df: pd.DataFrame, label: str) -> di
     impact = analyse_drift_impact(drifted_cols, results)
     summary = {
         "scenario": label,
-        "reference_rows": int(len(ref_df)),
-        "current_rows": int(len(cur_df)),
+        "reference_rows": len(ref_df),
+        "current_rows": len(cur_df),
         "drifted_features_count": len(drifted_cols),
         "drifted_features": drifted_cols,
         "warning_features": warn_cols,

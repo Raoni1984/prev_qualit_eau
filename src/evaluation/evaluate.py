@@ -92,7 +92,7 @@ def analyze_errors(
 
     uncertain_count = int(np.sum((y_proba >= 0.4) & (y_proba <= 0.6)))
     return {
-        "total_samples": int(len(y_true_arr)),
+        "total_samples": len(y_true_arr),
         "total_errors": int(err_mask.sum()),
         "error_rate": round(float(err_mask.mean()), 4),
         "false_positives_count": int(fp_mask.sum()),

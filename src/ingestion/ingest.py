@@ -82,7 +82,7 @@ def run_ingestion(
     national_rows = 0
     if national_path.exists():
         national_df = load_csv_with_retry(national_path)
-        national_rows = int(len(national_df))
+        national_rows = len(national_df)
 
     merged_df = merge_station_and_drainage(stations_df, drainage_df, join_key="NO_BQMA")
     matched_count = int(merged_df["SUPERF_QC_KM2"].notna().sum()) if "SUPERF_QC_KM2" in merged_df.columns else 0
@@ -94,15 +94,15 @@ def run_ingestion(
     summary = {
         "timestamp_utc": datetime.now(UTC).isoformat(),
         "sources": {
-            "stations_p": {"path": str(stations_path), "rows": int(len(stations_df)), "cols": int(len(stations_df.columns))},
-            "ad_s": {"path": str(drainage_path), "rows": int(len(drainage_df)), "cols": int(len(drainage_df.columns))},
+            "stations_p": {"path": str(stations_path), "rows": len(stations_df), "cols": len(stations_df.columns)},
+            "ad_s": {"path": str(drainage_path), "rows": len(drainage_df), "cols": len(drainage_df.columns)},
             "national_sites_reference": {"path": str(national_path), "rows": national_rows},
         },
         "join": {
             "key": "NO_BQMA",
             "type": "left",
-            "merged_rows": int(len(merged_df)),
-            "merged_cols": int(len(merged_df.columns)),
+            "merged_rows": len(merged_df),
+            "merged_cols": len(merged_df.columns),
             "drainage_matched_rows": matched_count,
             "drainage_match_rate_pct": match_rate,
         },

@@ -1,8 +1,8 @@
 import html
 import json
 import logging
-from pathlib import Path
 import sqlite3
+from pathlib import Path
 from urllib.error import URLError
 from urllib.request import ProxyHandler, build_opener
 
